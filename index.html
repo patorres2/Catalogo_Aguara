@@ -797,6 +797,9 @@
   .offers-banner .ob-title{font-family:'Fraunces',serif;font-weight:600;font-size:21px;line-height:1.25;}
   .offers-banner .ob-dates{font-size:14px;font-weight:600;margin-top:4px;opacity:.96;}
   .offers-banner .ob-gift{margin-top:10px;background:rgba(255,255,255,.18);border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.4;}
+  .offers-banner.ob-rebajas{background:linear-gradient(135deg,#4f9a95,#2b5f5c);box-shadow:0 8px 24px rgba(43,95,92,.28);}
+  .offers-section2{margin-top:34px;}
+  .offers-section2[hidden]{display:none;}
   .offers-count{font-size:13px;color:var(--ink-soft);margin:0 0 14px;}
   @media (max-width:640px){ .offers-banner{padding:14px 16px;} .offers-banner .ob-title{font-size:17px;} .offers-banner .ob-dates{font-size:13px;} .offers-banner .ob-gift{font-size:12px;} }
   .card.oferta{border-color:rgba(238,122,20,.5);box-shadow:0 6px 24px rgba(238,122,20,.18);}
@@ -994,6 +997,11 @@
     <div class="offers-banner" id="offersBanner"></div>
     <p class="offers-count" id="offersCount"></p>
     <div class="grid" id="offersGrid"></div>
+    <div class="offers-section2" id="offersSection2" hidden>
+      <div class="offers-banner ob-rebajas" id="offersBanner2"></div>
+      <p class="offers-count" id="offersCount2"></p>
+      <div class="grid" id="offersGrid2"></div>
+    </div>
   </div>
 </div>
 
@@ -1041,10 +1049,27 @@ const PROMO = {
     PA_053: 101000, PA_056: 115000, PA_058: 133000
   }
 };
+// ---- OFERTAS 2: rebajas de fin de año (mismas fechas y mismo descuento extra de PROMO; sin regalo) ----
+const PROMO2 = {
+  titulo: "Rebajas de fin de año",
+  etiqueta: "REBAJA FIN DE AÑO",
+  items: {       // SKU: precio rebajado (10–25% menos, redondeado a 500 Gs)
+    LC_001: 288000, LC_005: 157000, PT_027: 283500, PT_004: 168000,
+    PT_023: 274500, BO_002: 86000, BO_001: 94000, LC_025: 23500,
+    PA_019: 40500, PA_020: 38000,
+    PA_029: 18500, PA_030: 18500, PA_031: 18500, PA_032: 18500
+  }
+};
 function promoActive(){ const n = new Date(); return n >= PROMO.inicio && n <= PROMO.fin; }
+function esEscoda(p){ return p && p.promoGrupo === "escoda"; }
 function applyPromo(){
   const on = promoActive();
-  PRODUCTS.forEach(p=>{ const v = PROMO.items[p.sku]; p.promo = (on && v && v < p.precio) ? v : null; });
+  PRODUCTS.forEach(p=>{
+    const v = PROMO.items[p.sku], v2 = PROMO2.items[p.sku];
+    p.promo = null; p.promoGrupo = null;
+    if(on && v && v < p.precio){ p.promo = v; p.promoGrupo = "escoda"; }
+    else if(on && v2 && v2 < p.precio){ p.promo = v2; p.promoGrupo = "rebajas"; }
+  });
   document.getElementById("offersBtn").hidden = !on;
 }
 let CLAIM = false, CLAIM_ASKED = false, PENDING_OFFER = null;
@@ -1407,14 +1432,14 @@ function updateCartUI(){
 function buildWaMessage(st){
   let msg = "Hola! Quiero consultar por estos productos:\n";
   st.items.forEach(i=>{
-    msg += "- " + i.product.nombre + " x" + i.qty + " (" + fmtGs(unitPrice(i)*i.qty) + ")" + (i.oferta ? " [OFERTA " + PROMO.marca + ", antes " + fmtGs(i.product.precio) + " c/u]" : "") + "\n";
+    msg += "- " + i.product.nombre + " x" + i.qty + " (" + fmtGs(unitPrice(i)*i.qty) + ")" + (i.oferta ? " [" + (esEscoda(i.product) ? "OFERTA " + PROMO.marca : PROMO2.etiqueta) + ", antes " + fmtGs(i.product.precio) + " c/u]" : "") + "\n";
   });
   msg += "\nSubtotal: " + fmtGs(st.subtotal) + " (no incluye envío)";
   if(st.claimActive){
     msg += "\n\n😄 Quiero reclamar mi descuento de " + fmtGs(PROMO.extra) + " por consultar desde el catálogo online (a aplicar al confirmar la compra)";
     msg += "\nTotal estimado: " + fmtGs(st.total) + " (no incluye envío)";
   }
-  if(st.hasOferta) msg += "\n🎁 Corresponde el regalo de la promo: " + PROMO.regalo;
+  if(st.items.some(i=>i.oferta && esEscoda(i.product))) msg += "\n🎁 Corresponde el regalo de la promo " + PROMO.marca + ": " + PROMO.regalo;
   return msg;
 }
 
@@ -1659,17 +1684,30 @@ function renderOffers(){
     grid.innerHTML = '<div class="page-loader"><div class="spinner"></div><p>Cargando ofertas…</p><small>Estamos cargando el catálogo, un momento</small></div>';
     return;
   }
-  const list = PRODUCTS.filter(p=>p.promo).sort((a,b)=>order.indexOf(a.sku)-order.indexOf(b.sku));
+  const list = PRODUCTS.filter(p=>p.promo && esEscoda(p)).sort((a,b)=>order.indexOf(a.sku)-order.indexOf(b.sku));
   grid.innerHTML = "";
   document.getElementById("offersCount").textContent = list.length + (list.length===1 ? " producto en oferta" : " productos en oferta");
-  if(!list.length){
-    grid.innerHTML = '<div class="loading">Por ahora no hay ofertas activas.</div>';
-    return;
-  }
+  if(!list.length) grid.innerHTML = '<div class="loading">Por ahora no hay ofertas activas.</div>';
   list.forEach(p=>{
     const c = renderCard(p, {oferta:true});
     c.dataset.sku = p.sku;
     grid.appendChild(c);
+  });
+  // zócalo 2: rebajas de fin de año
+  const order2 = Object.keys(PROMO2.items);
+  const list2 = PRODUCTS.filter(p=>p.promo && p.promoGrupo==="rebajas").sort((a,b)=>order2.indexOf(a.sku)-order2.indexOf(b.sku));
+  const sec2 = document.getElementById("offersSection2"), grid2 = document.getElementById("offersGrid2");
+  sec2.hidden = !list2.length;
+  document.getElementById("offersBanner2").innerHTML =
+    '<div class="ob-title">' + PROMO2.titulo + '</div>' +
+    '<div class="ob-dates">del ' + PROMO.desdeTxt + ' al ' + PROMO.hastaTxt + '</div>' +
+    '<div class="ob-gift">✨ Acuarelas, lápices, pinceles y más con precio rebajado. Consultando desde el catálogo también tenés tu descuento extra de ' + fmtGs(PROMO.extra) + ' por pedido.</div>';
+  document.getElementById("offersCount2").textContent = list2.length + (list2.length===1 ? " producto rebajado" : " productos rebajados");
+  grid2.innerHTML = "";
+  list2.forEach(p=>{
+    const c = renderCard(p, {oferta:true});
+    c.dataset.sku = p.sku;
+    grid2.appendChild(c);
   });
 }
 function openOffers(origen, sku){
@@ -1702,7 +1740,7 @@ function updateClaimSummary(){
     '<div class="cs-name">' + p.nombre + '</div>' +
     '<div>Precio de oferta: <span class="cs-new">' + fmtGs(p.promo) + '</span> <span class="cs-old">' + fmtGs(p.precio) + '</span></div>' +
     (on ? '<div class="cs-final">Con tu descuento extra: ' + fmtGs(p.promo - PROMO.extra) + ' <span style="font-weight:500;font-size:11.5px;color:var(--ink-soft)">(estimado, no incluye envío)</span></div>' : '') +
-    '<div class="cs-gift">🎁 Con tu compra: ' + PROMO.regalo + '</div>';
+    (esEscoda(p) ? '<div class="cs-gift">🎁 Con tu compra: ' + PROMO.regalo + '</div>' : '');
 }
 function openClaim(p, modo){
   PENDING_OFFER = {p:p, modo:modo};
