@@ -831,6 +831,12 @@
   .claim-cancel{background:#fff;border:1px solid var(--line);color:var(--ink-soft);}
   .claim-ok{background:var(--orange);border:1px solid var(--orange);color:#fff;}
   .claim-ok:hover{background:var(--orange-deep);}
+  .claim-summary{background:#faf6ec;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px;text-align:left;font-size:13px;line-height:1.5;}
+  .claim-summary .cs-name{font-weight:700;}
+  .claim-summary .cs-old{text-decoration:line-through;color:var(--ink-soft);}
+  .claim-summary .cs-new{font-weight:700;color:var(--orange-deep);}
+  .claim-summary .cs-final{margin-top:4px;padding-top:4px;border-top:1px dashed var(--line);font-weight:700;}
+  .claim-summary .cs-gift{margin-top:4px;color:var(--ink-soft);font-size:12px;}
   .claim-note{display:block;margin-top:12px;font-size:11.5px;color:var(--ink-soft);line-height:1.4;}
 </style>
 <!-- Microsoft Clarity -->
@@ -996,6 +1002,7 @@
     <div class="claim-emoji">🎉</div>
     <h3>¡Felicidades!</h3>
     <p>Por consultar desde el catálogo online podés acceder a otro descuento más una vez que confirmes tu compra.</p>
+    <div class="claim-summary" id="claimSummary"></div>
     <label class="claim-check"><input type="checkbox" id="claimCheck"><span id="claimText"></span></label>
     <div class="claim-actions">
       <button type="button" class="claim-cancel" id="claimCancel">Cancelar</button>
@@ -1400,7 +1407,7 @@ function updateCartUI(){
 function buildWaMessage(st){
   let msg = "Hola! Quiero consultar por estos productos:\n";
   st.items.forEach(i=>{
-    msg += "- " + i.product.nombre + " x" + i.qty + " (" + fmtGs(unitPrice(i)*i.qty) + ")" + (i.oferta ? " [OFERTA " + PROMO.marca + "]" : "") + "\n";
+    msg += "- " + i.product.nombre + " x" + i.qty + " (" + fmtGs(unitPrice(i)*i.qty) + ")" + (i.oferta ? " [OFERTA " + PROMO.marca + ", antes " + fmtGs(i.product.precio) + " c/u]" : "") + "\n";
   });
   msg += "\nSubtotal: " + fmtGs(st.subtotal) + " (no incluye envío)";
   if(st.claimActive){
@@ -1413,9 +1420,19 @@ function buildWaMessage(st){
 
 function consultarProducto(p, oferta){
   oferta = !!(oferta && p.promo);
-  track(oferta ? "consultar_oferta_wa" : "consultar_producto_wa", pTags(p));
-  const msg = "Hola! Quiero consultar por: " + p.nombre + " - " + (oferta ? fmtGs(p.promo) + " (OFERTA " + PROMO.marca + ", antes " + fmtGs(p.precio) + ")" : fmtGs(p.precio));
+  if(oferta){
+    // misma lógica que "Agregar": se ofrece el descuento extra una vez; si ya se decidió, se consulta directo
+    if(CLAIM || CLAIM_ASKED) waConsultaOferta(p); else openClaim(p, "consultar");
+    return;
+  }
+  track("consultar_producto_wa", pTags(p));
+  const msg = "Hola! Quiero consultar por: " + p.nombre + " - " + fmtGs(p.precio);
   window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg), "_blank");
+}
+function waConsultaOferta(p){
+  track("consultar_oferta_wa", Object.assign(pTags(p), {descuento_extra: CLAIM ? "si" : "no"}));
+  const st = {items:[{product:p, qty:1, oferta:true}], subtotal:p.promo, hasOferta:true, claimActive:CLAIM, total:p.promo - (CLAIM ? PROMO.extra : 0)};
+  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(buildWaMessage(st)), "_blank");
 }
 
 function openCart(){
@@ -1678,23 +1695,39 @@ function closeOffers(fromPopstate){
   document.body.style.overflow = "";
   if(!fromPopstate && history.state && history.state.modal==="offers") history.back();
 }
-function addOfferToCart(p){
-  if(CLAIM_ASKED){ addToCart(p, true); return; }
-  PENDING_OFFER = p;
+function updateClaimSummary(){
+  const pend = PENDING_OFFER; if(!pend) return;
+  const p = pend.p, on = document.getElementById("claimCheck").checked;
+  document.getElementById("claimSummary").innerHTML =
+    '<div class="cs-name">' + p.nombre + '</div>' +
+    '<div>Precio de oferta: <span class="cs-new">' + fmtGs(p.promo) + '</span> <span class="cs-old">' + fmtGs(p.precio) + '</span></div>' +
+    (on ? '<div class="cs-final">Con tu descuento extra: ' + fmtGs(p.promo - PROMO.extra) + ' <span style="font-weight:500;font-size:11.5px;color:var(--ink-soft)">(estimado, no incluye envío)</span></div>' : '') +
+    '<div class="cs-gift">🎁 Con tu compra: ' + PROMO.regalo + '</div>';
+}
+function openClaim(p, modo){
+  PENDING_OFFER = {p:p, modo:modo};
   document.getElementById("claimCheck").checked = false;
   document.getElementById("claimText").textContent = "Quiero reclamar mi descuento de " + fmtGs(PROMO.extra) + " por consultar desde el catálogo online 😄";
+  document.getElementById("claimOk").textContent = (modo==="consultar") ? "Consultar por WhatsApp" : "Agregar al pedido";
+  updateClaimSummary();
   document.getElementById("claimOverlay").hidden = false;
-  track("ver_descuento_extra", pTags(p));
+  track("ver_descuento_extra", Object.assign(pTags(p), {origen_descuento:modo}));
+}
+function addOfferToCart(p){
+  if(CLAIM_ASKED){ addToCart(p, true); return; }
+  openClaim(p, "agregar");
 }
 function closeClaim(){ document.getElementById("claimOverlay").hidden = true; }
 document.getElementById("claimOk").onclick = ()=>{
-  const p = PENDING_OFFER; PENDING_OFFER = null;
+  const pend = PENDING_OFFER; PENDING_OFFER = null;
   CLAIM = document.getElementById("claimCheck").checked;
   CLAIM_ASKED = true;
-  if(CLAIM) track("reclamar_descuento_extra", {origen_descuento:"mensaje"});
+  if(CLAIM) track("reclamar_descuento_extra", {origen_descuento: pend ? pend.modo : "mensaje"});
   closeClaim();
-  if(p) addToCart(p, true);
+  if(pend){ if(pend.modo==="consultar") waConsultaOferta(pend.p); else addToCart(pend.p, true); }
+  updateCartUI();
 };
+document.getElementById("claimCheck").addEventListener("change", updateClaimSummary);
 document.getElementById("claimCancel").onclick = ()=>{ PENDING_OFFER = null; closeClaim(); };
 document.getElementById("claimOverlay").onclick = (e)=>{ if(e.target.id==="claimOverlay"){ PENDING_OFFER = null; closeClaim(); } };
 document.getElementById("cartClaim").addEventListener("change", (e)=>{
