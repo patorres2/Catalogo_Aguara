@@ -765,6 +765,73 @@
   .spinner{width:38px;height:38px;border-radius:50%;border:4px solid var(--paper-deep);border-top-color:var(--teal);animation:spin .9s linear infinite;}
   @keyframes spin{to{transform:rotate(360deg);}}
   .brands-loading{grid-column:1/-1;}
+
+  /* ---- OFERTAS (promo ESCODA) ---- */
+  :root{ --orange:#ee7a14; --orange-deep:#d4630a; --orange-soft:#fff1e2; }
+  .offers-btn{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;
+    border:1px solid var(--orange);background:var(--orange);color:#fff;font-family:inherit;font-size:12.5px;font-weight:700;
+    cursor:pointer;white-space:nowrap;letter-spacing:.02em;animation:offerPulse 2.4s infinite;
+  }
+  .offers-btn:hover{background:var(--orange-deep);border-color:var(--orange-deep);}
+  .offers-btn[hidden]{display:none;}
+  @keyframes offerPulse{0%{box-shadow:0 0 0 0 rgba(238,122,20,.45);}70%{box-shadow:0 0 0 9px rgba(238,122,20,0);}100%{box-shadow:0 0 0 0 rgba(238,122,20,0);}}
+  @media (prefers-reduced-motion:reduce){ .offers-btn{animation:none;} }
+  @media (max-width:640px){ .offers-btn{padding:8px 12px;font-size:11.5px;} }
+  .ver-oferta-tag{
+    position:absolute;top:10px;right:10px;z-index:3;border:none;background:var(--orange);color:#fff;
+    font-family:inherit;font-size:11px;font-weight:700;line-height:1;padding:6px 10px;border-radius:999px;cursor:pointer;
+    text-transform:uppercase;letter-spacing:.03em;box-shadow:0 2px 8px rgba(0,0,0,.22);
+  }
+  .ver-oferta-tag:hover{background:var(--orange-deep);}
+  .promo-ribbon{
+    position:absolute;top:10px;right:10px;z-index:3;background:var(--orange);color:#fff;font-size:11px;font-weight:700;
+    padding:6px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em;box-shadow:0 2px 8px rgba(0,0,0,.22);
+  }
+  .offers-panel{position:fixed;inset:0;z-index:35;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;}
+  .offers-panel[hidden]{display:none;}
+  .offers-banner{
+    background:linear-gradient(135deg,#f6902a,#e2620a);color:#fff;border-radius:var(--radius);
+    padding:18px 22px;margin-bottom:20px;box-shadow:0 8px 24px rgba(226,98,10,.28);
+  }
+  .offers-banner .ob-title{font-family:'Fraunces',serif;font-weight:600;font-size:21px;line-height:1.25;}
+  .offers-banner .ob-dates{font-size:14px;font-weight:600;margin-top:4px;opacity:.96;}
+  .offers-banner .ob-gift{margin-top:10px;background:rgba(255,255,255,.18);border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.4;}
+  .offers-count{font-size:13px;color:var(--ink-soft);margin:0 0 14px;}
+  @media (max-width:640px){ .offers-banner{padding:14px 16px;} .offers-banner .ob-title{font-size:17px;} .offers-banner .ob-dates{font-size:13px;} .offers-banner .ob-gift{font-size:12px;} }
+  .card.oferta{border-color:rgba(238,122,20,.5);box-shadow:0 6px 24px rgba(238,122,20,.18);}
+  .card.oferta .btn{background:var(--orange);border-color:var(--orange);color:#fff;}
+  .card.oferta .btn:hover:not(:disabled){background:var(--orange-deep);border-color:var(--orange-deep);}
+  .card.oferta.flash{animation:cardFlash 2s ease-out;}
+  @keyframes cardFlash{0%,40%{box-shadow:0 0 0 4px rgba(238,122,20,.65);}100%{box-shadow:0 6px 24px rgba(238,122,20,.18);}}
+  @media (max-width:640px){ .ver-oferta-tag,.promo-ribbon{top:38px;left:10px;right:auto;font-size:10px;padding:5px 8px;} }
+  .cart-disc span:first-child{font-size:12.5px;line-height:1.3;padding-right:8px;}
+  .cart-disc span:last-child{white-space:nowrap;}
+  .card-price.has-promo{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;}
+  .price-old{font-family:'Work Sans',sans-serif;font-size:13px;font-weight:500;color:var(--ink-soft);text-decoration:line-through;}
+  .price-new{color:var(--orange-deep);}
+  @media (max-width:640px){ .price-old{font-size:11.5px;} }
+  .cart-item-info .pr .old{text-decoration:line-through;margin-right:4px;}
+  .cart-item-info .pr .new{color:var(--orange-deep);font-weight:700;}
+  .cart-item-info .pr .tag-of{display:inline-block;margin-left:6px;background:var(--orange-soft);color:var(--orange-deep);border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:700;}
+  .cart-subtotal[hidden],.cart-claim[hidden]{display:none;}
+  .cart-claim{display:flex;gap:10px;align-items:flex-start;background:var(--orange-soft);border:1px solid rgba(238,122,20,.4);border-radius:10px;padding:10px 12px;margin:2px 0 10px;font-size:12.5px;line-height:1.4;cursor:pointer;}
+  .cart-claim input{margin-top:2px;accent-color:var(--orange);width:17px;height:17px;flex-shrink:0;}
+  .cart-disc{color:var(--orange-deep);font-size:13.5px;}
+  .claim-overlay{position:fixed;inset:0;z-index:55;background:rgba(32,48,74,.55);display:flex;align-items:center;justify-content:center;padding:16px;}
+  .claim-overlay[hidden]{display:none;}
+  .claim-box{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:24px 22px 18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.3);}
+  .claim-emoji{font-size:38px;line-height:1;}
+  .claim-box h3{margin:8px 0 6px;font-size:23px;color:var(--orange-deep);}
+  .claim-box p{margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--ink);}
+  .claim-check{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--orange-soft);border:1px solid rgba(238,122,20,.45);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.45;font-weight:600;cursor:pointer;}
+  .claim-check input{margin-top:2px;accent-color:var(--orange);width:19px;height:19px;flex-shrink:0;}
+  .claim-actions{display:flex;gap:10px;margin-top:16px;}
+  .claim-actions button{flex:1;padding:12px 10px;border-radius:10px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;}
+  .claim-cancel{background:#fff;border:1px solid var(--line);color:var(--ink-soft);}
+  .claim-ok{background:var(--orange);border:1px solid var(--orange);color:#fff;}
+  .claim-ok:hover{background:var(--orange-deep);}
+  .claim-note{display:block;margin-top:12px;font-size:11.5px;color:var(--ink-soft);line-height:1.4;}
 </style>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -805,6 +872,7 @@
       <input id="searchInput" type="text" placeholder="Buscar producto o marca...">
     </div>
     <button class="brands-btn" id="brandsBtn" type="button">Marcas</button>
+    <button class="offers-btn" id="offersBtn" type="button" hidden>🔥 Ofertas</button>
     <select class="quick-cat-select" id="quickCatSelect">
       <option value="Todos">Todas las categorías</option>
     </select>
@@ -873,6 +941,9 @@
     <div class="cart-items" id="cartItems"></div>
     <div class="cart-foot">
       <div class="cart-subtotal"><span>Subtotal productos</span><span id="cartSubtotal">Gs. 0</span></div>
+      <label class="cart-claim" id="cartClaimRow" hidden><input type="checkbox" id="cartClaim"><span>😄 Quiero reclamar mi descuento de <b id="cartClaimAmt">Gs. 5.000</b> por consultar desde el catálogo online</span></label>
+      <div class="cart-subtotal cart-disc" id="cartDiscRow" hidden><span>Descuento extra, se aplica al confirmar tu compra</span><span id="cartDisc">− Gs. 5.000</span></div>
+      <div class="cart-subtotal" id="cartTotalRow" hidden><span>Total estimado</span><span id="cartTotal">Gs. 0</span></div>
       <div class="cart-disclaimer">Este monto corresponde solo al costo de los productos. El envío no está incluido: se coordina y cotiza aparte vía Uber/Bolt según tu ubicación.</div>
       <a href="#" target="_blank" class="cart-send" id="cartSend">Enviar pedido por WhatsApp</a>
     </div>
@@ -906,6 +977,33 @@
     <div class="brands-grid" id="brandsGrid"></div>
   </div>
 </div>
+
+<div class="brands-panel offers-panel" id="offersPanel" hidden role="dialog" aria-label="Ofertas">
+  <div class="brands-inner">
+    <div class="brands-top">
+      <img class="brands-logo" id="offersLogo" alt="Aguará Librería">
+      <div style="flex:1 1 auto"></div>
+      <button class="brands-close" id="offersClose" type="button">✕ Cerrar</button>
+    </div>
+    <div class="offers-banner" id="offersBanner"></div>
+    <p class="offers-count" id="offersCount"></p>
+    <div class="grid" id="offersGrid"></div>
+  </div>
+</div>
+
+<div class="claim-overlay" id="claimOverlay" hidden>
+  <div class="claim-box" role="dialog" aria-label="Descuento extra">
+    <div class="claim-emoji">🎉</div>
+    <h3>¡Felicidades!</h3>
+    <p>Por consultar desde el catálogo online podés acceder a otro descuento más una vez que confirmes tu compra.</p>
+    <label class="claim-check"><input type="checkbox" id="claimCheck"><span id="claimText"></span></label>
+    <div class="claim-actions">
+      <button type="button" class="claim-cancel" id="claimCancel">Cancelar</button>
+      <button type="button" class="claim-ok" id="claimOk">Agregar al pedido</button>
+    </div>
+    <small class="claim-note">El descuento se aplica una sola vez por pedido y se confirma por WhatsApp al concretar tu compra.</small>
+  </div>
+</div>
 <script>
 const CATALOG_API_URL = "https://script.google.com/macros/s/AKfycbz9kUomDt1gRDLzKVe95GxEo5PMKkWp4rxpSuct5cbPYYOOUFzTRhooBqdNIY4sQ8vr/exec";
 const WHATSAPP_NUMBER = "595981501867";
@@ -920,6 +1018,29 @@ function track(name, tags){
   }catch(e){}
 }
 function pTags(p){ return {sku:p.sku, categoria:p.categoria, marca:p.marca, stock:p.stock && p.stock.label}; }
+
+// ---- OFERTAS: promoción ESCODA (editá acá precios y fechas; el precio normal sale de la planilla) ----
+const PROMO = {
+  marca: "ESCODA",
+  desdeTxt: "17/12/2026", hastaTxt: "05/01/2027",
+  inicio: new Date(2026, 11, 17, 0, 0, 0),
+  fin: new Date(2027, 0, 5, 23, 59, 59),
+  extra: 5000,   // descuento extra por pedido, al consultar desde el catálogo
+  regalo: "10 papeles redondos Baohong (100% algodón, 300 g)",
+  items: {       // SKU: precio promocional (3% menos, redondeado a 500 Gs)
+    PA_049: 56500, PA_054: 63500, PA_050: 57500,
+    PA_052: 56500, PA_055: 62500,
+    PA_057: 83000,
+    PA_053: 101000, PA_056: 115000, PA_058: 133000
+  }
+};
+function promoActive(){ const n = new Date(); return n >= PROMO.inicio && n <= PROMO.fin; }
+function applyPromo(){
+  const on = promoActive();
+  PRODUCTS.forEach(p=>{ const v = PROMO.items[p.sku]; p.promo = (on && v && v < p.precio) ? v : null; });
+  document.getElementById("offersBtn").hidden = !on;
+}
+let CLAIM = false, CLAIM_ASKED = false, PENDING_OFFER = null;
 function driveImg(id){
   return "https://drive.google.com/thumbnail?id=" + id + "&sz=w600";
 }
@@ -988,9 +1109,11 @@ async function loadCatalog(){
       };
     }).filter(p => p.sku && p.nombre);
 
+    applyPromo();
     statusEl.textContent = PRODUCTS.length + " productos disponibles";
     buildFilters();
     render();
+    if(!document.getElementById("offersPanel").hidden) renderOffers();
     if(!document.getElementById("brandsPanel").hidden) openBrands();   // si Marcas estaba abierto esperando, se completa ahora
   }catch(err){
     console.error(err);
@@ -1101,9 +1224,11 @@ function render(){
   list.forEach(p => grid.appendChild(renderCard(p)));
 }
 
-function renderCard(p){
+function renderCard(p, opts){
+  opts = opts || {};
+  const oferta = !!(opts.oferta && p.promo);
   const card = document.createElement("div");
-  card.className = "card";
+  card.className = "card" + (oferta ? " oferta" : "");
 
   const media = document.createElement("div");
   media.className = "card-media";
@@ -1126,10 +1251,10 @@ function renderCard(p){
     if(p.photos.length>1){
       const prev = document.createElement("button");
       prev.className = "gal-arrow prev"; prev.textContent="‹";
-      prev.onclick = (e)=>{e.stopPropagation(); galleryIndex[p.sku]=(galleryIndex[p.sku]-1+p.photos.length)%p.photos.length; render();};
+      prev.onclick = (e)=>{e.stopPropagation(); galleryIndex[p.sku]=(galleryIndex[p.sku]-1+p.photos.length)%p.photos.length; (oferta?renderOffers:render)();};
       const next = document.createElement("button");
       next.className = "gal-arrow next"; next.textContent="›";
-      next.onclick = (e)=>{e.stopPropagation(); galleryIndex[p.sku]=(galleryIndex[p.sku]+1)%p.photos.length; render();};
+      next.onclick = (e)=>{e.stopPropagation(); galleryIndex[p.sku]=(galleryIndex[p.sku]+1)%p.photos.length; (oferta?renderOffers:render)();};
       media.appendChild(prev); media.appendChild(next);
 
       const dots = document.createElement("div");
@@ -1147,6 +1272,18 @@ function renderCard(p){
     noimg.textContent = "Foto próximamente";
     media.appendChild(noimg);
   }
+  if(oferta){
+    const pct = Math.round((1 - p.promo/p.precio) * 100);
+    const rb = document.createElement("div");
+    rb.className = "promo-ribbon";
+    rb.textContent = "Oferta −" + pct + "%";
+    media.appendChild(rb);
+  }else if(p.promo){
+    const tag = document.createElement("button");
+    tag.type = "button"; tag.className = "ver-oferta-tag"; tag.textContent = "🔥 Ver oferta";
+    tag.onclick = (e)=>{ e.stopPropagation(); track("ver_oferta_tag", pTags(p)); openOffers("etiqueta", p.sku); };
+    media.appendChild(tag);
+  }
   card.appendChild(media);
 
   const body = document.createElement("div");
@@ -1155,7 +1292,8 @@ function renderCard(p){
     '<div class="card-cat">'+p.categoria+'</div>' +
     '<div class="card-name">'+p.nombre+'</div>' +
     (p.desc ? '<div class="card-desc">'+p.desc+'</div>' : '<div class="card-desc"></div>') +
-    '<div class="card-price">'+fmtGs(p.precio)+'</div>';
+    (oferta ? '<div class="card-price has-promo"><span class="price-old">'+fmtGs(p.precio)+'</span><span class="price-new">'+fmtGs(p.promo)+'</span></div>'
+            : '<div class="card-price">'+fmtGs(p.precio)+'</div>');
 
   const actions = document.createElement("div");
   actions.className = "card-actions";
@@ -1164,13 +1302,13 @@ function renderCard(p){
   addBtn.className = "btn primary";
   addBtn.textContent = p.stock.ok ? "Agregar" : "Sin stock";
   addBtn.disabled = !p.stock.ok;
-  addBtn.onclick = ()=> addToCart(p);
+  addBtn.onclick = ()=> oferta ? addOfferToCart(p) : addToCart(p);
   actions.appendChild(addBtn);
 
   const waBtn = document.createElement("button");
   waBtn.className = "btn wa";
   waBtn.textContent = "Consultar";
-  waBtn.onclick = ()=> consultarProducto(p);
+  waBtn.onclick = ()=> consultarProducto(p, oferta);
   actions.appendChild(waBtn);
 
   body.appendChild(actions);
@@ -1178,74 +1316,105 @@ function renderCard(p){
   return card;
 }
 
-function addToCart(p){
-  track("agregar_carrito", pTags(p));
-  if(!CART[p.sku]) CART[p.sku] = {product:p, qty:0};
-  CART[p.sku].qty += 1;
+function cartKey(sku, oferta){ return oferta ? sku + "#oferta" : sku; }
+function unitPrice(i){ return (i.oferta && i.product.promo) ? i.product.promo : i.product.precio; }
+
+function addToCart(p, oferta){
+  oferta = !!(oferta && p.promo);
+  if(oferta) track("agregar_oferta", Object.assign(pTags(p), {precio_oferta:p.promo}));
+  else track("agregar_carrito", pTags(p));
+  const key = cartKey(p.sku, oferta);
+  if(!CART[key]) CART[key] = {product:p, qty:0, oferta:oferta};
+  CART[key].qty += 1;
   updateCartUI();
   openCart();
 }
 
-function changeQty(sku, delta){
-  if(!CART[sku]) return;
-  CART[sku].qty += delta;
-  if(CART[sku].qty<=0) delete CART[sku];
+function changeQty(key, delta){
+  if(!CART[key]) return;
+  CART[key].qty += delta;
+  if(CART[key].qty<=0) delete CART[key];
   updateCartUI();
 }
 
-function removeFromCart(sku){
-  delete CART[sku];
+function removeFromCart(key){
+  delete CART[key];
   updateCartUI();
+}
+
+function cartState(){
+  const items = Object.values(CART);
+  const subtotal = items.reduce((s,i)=>s+i.qty*unitPrice(i),0);
+  const hasOferta = items.some(i=>i.oferta);
+  const claimActive = CLAIM && hasOferta;
+  return {items, subtotal, hasOferta, claimActive, total: subtotal - (claimActive ? PROMO.extra : 0)};
 }
 
 function updateCartUI(){
-  const items = Object.values(CART);
+  const st = cartState();
+  const items = st.items, subtotal = st.subtotal;
   const count = items.reduce((s,i)=>s+i.qty,0);
-  const subtotal = items.reduce((s,i)=>s+i.qty*i.product.precio,0);
 
   document.getElementById("cartCount").textContent = count;
   document.getElementById("cartFab").classList.toggle("hidden", count===0);
   document.getElementById("cartSubtotal").textContent = fmtGs(subtotal);
+  document.getElementById("cartClaimRow").hidden = !st.hasOferta;
+  document.getElementById("cartClaim").checked = CLAIM;
+  document.getElementById("cartClaimAmt").textContent = fmtGs(PROMO.extra);
+  document.getElementById("cartDiscRow").hidden = !st.claimActive;
+  document.getElementById("cartTotalRow").hidden = !st.claimActive;
+  document.getElementById("cartDisc").textContent = "− " + fmtGs(PROMO.extra);
+  document.getElementById("cartTotal").textContent = fmtGs(st.total);
 
   const itemsEl = document.getElementById("cartItems");
   itemsEl.innerHTML = "";
   if(items.length===0){
     itemsEl.innerHTML = '<div class="cart-empty">Todavía no agregaste productos.</div>';
   }else{
-    items.forEach(i=>{
+    Object.keys(CART).forEach(key=>{
+      const i = CART[key];
       const p = i.product;
       const row = document.createElement("div");
       row.className = "cart-item";
       const imgSrc = p.photos.length ? driveImg(p.photos[0]) : "";
+      const priceHtml = (i.oferta && p.promo)
+        ? '<span class="old">'+fmtGs(p.precio)+'</span><span class="new">'+fmtGs(p.promo)+'</span> c/u<span class="tag-of">OFERTA</span>'
+        : fmtGs(p.precio)+' c/u';
       row.innerHTML =
         (imgSrc ? '<img src="'+imgSrc+'">' : '<div style="width:48px;height:48px;border-radius:8px;background:var(--paper-deep);"></div>') +
-        '<div class="cart-item-info"><div class="nm">'+p.nombre+'</div><div class="pr">'+fmtGs(p.precio)+' c/u</div></div>' +
+        '<div class="cart-item-info"><div class="nm">'+p.nombre+'</div><div class="pr">'+priceHtml+'</div></div>' +
         '<div class="qty"><button data-a="-1">−</button><span>'+i.qty+'</span><button data-a="1">+</button></div>' +
         '<button class="cart-remove" title="Eliminar">🗑️</button>';
       row.querySelectorAll(".qty button").forEach(b=>{
-        b.onclick = ()=> changeQty(p.sku, parseInt(b.dataset.a,10));
+        b.onclick = ()=> changeQty(key, parseInt(b.dataset.a,10));
       });
-      row.querySelector(".cart-remove").onclick = ()=> removeFromCart(p.sku);
+      row.querySelector(".cart-remove").onclick = ()=> removeFromCart(key);
       itemsEl.appendChild(row);
     });
   }
 
-  const waMsg = buildWaMessage(items, subtotal);
+  const waMsg = buildWaMessage(st);
   document.getElementById("cartSend").href = "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(waMsg);
 }
 
-function buildWaMessage(items, subtotal){
+function buildWaMessage(st){
   let msg = "Hola! Quiero consultar por estos productos:\n";
-  items.forEach(i=>{
-    msg += "- " + i.product.nombre + " x" + i.qty + " (" + fmtGs(i.product.precio*i.qty) + ")\n";
+  st.items.forEach(i=>{
+    msg += "- " + i.product.nombre + " x" + i.qty + " (" + fmtGs(unitPrice(i)*i.qty) + ")" + (i.oferta ? " [OFERTA " + PROMO.marca + "]" : "") + "\n";
   });
-  msg += "\nSubtotal: " + fmtGs(subtotal) + " (no incluye envío)";
+  msg += "\nSubtotal: " + fmtGs(st.subtotal) + " (no incluye envío)";
+  if(st.claimActive){
+    msg += "\n\n😄 Quiero reclamar mi descuento de " + fmtGs(PROMO.extra) + " por consultar desde el catálogo online (a aplicar al confirmar la compra)";
+    msg += "\nTotal estimado: " + fmtGs(st.total) + " (no incluye envío)";
+  }
+  if(st.hasOferta) msg += "\n🎁 Corresponde el regalo de la promo: " + PROMO.regalo;
   return msg;
 }
 
-function consultarProducto(p){
-  track("consultar_producto_wa", pTags(p));
-  const msg = "Hola! Quiero consultar por: " + p.nombre + " - " + fmtGs(p.precio);
+function consultarProducto(p, oferta){
+  oferta = !!(oferta && p.promo);
+  track(oferta ? "consultar_oferta_wa" : "consultar_producto_wa", pTags(p));
+  const msg = "Hola! Quiero consultar por: " + p.nombre + " - " + (oferta ? fmtGs(p.promo) + " (OFERTA " + PROMO.marca + ", antes " + fmtGs(p.precio) + ")" : fmtGs(p.precio));
   window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg), "_blank");
 }
 
@@ -1289,6 +1458,8 @@ window.addEventListener("popstate", ()=>{
     closeLightbox(true);
   }else if(document.getElementById("cartOverlay").classList.contains("open")){
     closeCart(true);
+  }else if(!document.getElementById("offersPanel").hidden){
+    closeOffers(true);
   }
 });
 document.getElementById("lightboxClose").onclick = closeLightbox;
@@ -1452,10 +1623,91 @@ document.getElementById("searchInput").addEventListener("input", (e)=>{
 });
 // Envío del carrito por WhatsApp y consulta general del pie de página
 document.getElementById("cartSend").addEventListener("click", ()=>{
-  const items = Object.values(CART);
-  track("enviar_carrito_wa", {carrito_items:items.reduce((s,i)=>s+i.qty,0), carrito_total:items.reduce((s,i)=>s+i.qty*i.product.precio,0)});
+  const st = cartState();
+  track("enviar_carrito_wa", {carrito_items:st.items.reduce((s,i)=>s+i.qty,0), carrito_total:st.total, con_oferta:st.hasOferta?"si":"no", descuento_extra:st.claimActive?"si":"no"});
+  if(st.claimActive) track("pedido_con_descuento_extra", {carrito_total:st.total});
 });
 document.getElementById("footWa").addEventListener("click", ()=> track("consulta_general_wa"));
+
+// ---- Ofertas: panel tipo página, banner, tarjetas en promo y descuento extra por pedido ----
+function renderOffers(){
+  const grid = document.getElementById("offersGrid");
+  const order = Object.keys(PROMO.items);
+  const banner = document.getElementById("offersBanner");
+  banner.innerHTML =
+    '<div class="ob-title">Promoción en productos de la marca ' + PROMO.marca + '</div>' +
+    '<div class="ob-dates">del ' + PROMO.desdeTxt + ' al ' + PROMO.hastaTxt + '</div>' +
+    '<div class="ob-gift">🎁 De regalo por tu compra de al menos uno de estos pinceles: ' + PROMO.regalo + '.</div>';
+  if(!PRODUCTS.length){
+    grid.innerHTML = '<div class="page-loader"><div class="spinner"></div><p>Cargando ofertas…</p><small>Estamos cargando el catálogo, un momento</small></div>';
+    return;
+  }
+  const list = PRODUCTS.filter(p=>p.promo).sort((a,b)=>order.indexOf(a.sku)-order.indexOf(b.sku));
+  grid.innerHTML = "";
+  document.getElementById("offersCount").textContent = list.length + (list.length===1 ? " producto en oferta" : " productos en oferta");
+  if(!list.length){
+    grid.innerHTML = '<div class="loading">Por ahora no hay ofertas activas.</div>';
+    return;
+  }
+  list.forEach(p=>{
+    const c = renderCard(p, {oferta:true});
+    c.dataset.sku = p.sku;
+    grid.appendChild(c);
+  });
+}
+function openOffers(origen, sku){
+  track("abrir_ofertas", {origen_ofertas:origen});
+  const panel = document.getElementById("offersPanel");
+  if(!panel.hidden) return;
+  panel.hidden = false;
+  document.body.style.overflow = "hidden";
+  history.pushState({modal:"offers"}, "");
+  renderOffers();
+  panel.scrollTop = 0;
+  if(sku){
+    setTimeout(()=>{
+      const el = panel.querySelector('[data-sku="'+sku+'"]');
+      if(el){ el.scrollIntoView({behavior:"smooth", block:"center"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"), 2200); }
+    }, 80);
+  }
+}
+function closeOffers(fromPopstate){
+  const panel = document.getElementById("offersPanel");
+  if(panel.hidden) return;
+  panel.hidden = true;
+  document.body.style.overflow = "";
+  if(!fromPopstate && history.state && history.state.modal==="offers") history.back();
+}
+function addOfferToCart(p){
+  if(CLAIM_ASKED){ addToCart(p, true); return; }
+  PENDING_OFFER = p;
+  document.getElementById("claimCheck").checked = false;
+  document.getElementById("claimText").textContent = "Quiero reclamar mi descuento de " + fmtGs(PROMO.extra) + " por consultar desde el catálogo online 😄";
+  document.getElementById("claimOverlay").hidden = false;
+  track("ver_descuento_extra", pTags(p));
+}
+function closeClaim(){ document.getElementById("claimOverlay").hidden = true; }
+document.getElementById("claimOk").onclick = ()=>{
+  const p = PENDING_OFFER; PENDING_OFFER = null;
+  CLAIM = document.getElementById("claimCheck").checked;
+  CLAIM_ASKED = true;
+  if(CLAIM) track("reclamar_descuento_extra", {origen_descuento:"mensaje"});
+  closeClaim();
+  if(p) addToCart(p, true);
+};
+document.getElementById("claimCancel").onclick = ()=>{ PENDING_OFFER = null; closeClaim(); };
+document.getElementById("claimOverlay").onclick = (e)=>{ if(e.target.id==="claimOverlay"){ PENDING_OFFER = null; closeClaim(); } };
+document.getElementById("cartClaim").addEventListener("change", (e)=>{
+  CLAIM = e.target.checked;
+  if(CLAIM) track("reclamar_descuento_extra", {origen_descuento:"carrito"});
+  updateCartUI();
+});
+document.getElementById("offersBtn").addEventListener("click", ()=> openOffers("boton"));
+document.getElementById("offersClose").addEventListener("click", ()=> closeOffers());
+document.getElementById("offersLogo").addEventListener("click", ()=> closeOffers());
+document.getElementById("offersLogo").style.cursor = "pointer";
+document.getElementById("offersLogo").src = document.querySelector(".hero-logo").src;
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !document.getElementById("offersPanel").hidden && !document.getElementById("cartOverlay").classList.contains("open") && document.getElementById("claimOverlay").hidden) closeOffers(); });
 
 updateCartUI();
 loadCatalog();
