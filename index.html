@@ -488,6 +488,34 @@
     cursor:not-allowed;
   }
 
+  /* AVISO FLOTANTE DE CARGA (visible en cualquier pantalla mientras llegan los productos) */
+  .load-toast{
+    position:fixed;left:50%;bottom:20px;z-index:45;
+    transform:translateX(-50%);
+    width:min(360px, calc(100vw - 32px));
+    background:var(--ink);color:#fff;
+    border-radius:16px;padding:14px 16px 16px;
+    box-shadow:0 10px 30px rgba(32,48,74,0.35);
+    font-family:'Work Sans',sans-serif;
+    display:flex;align-items:center;gap:12px;
+    opacity:0;animation:loadToastIn .35s ease .3s forwards;
+    overflow:hidden;
+  }
+  .load-toast[hidden]{display:none;}
+  .load-toast .lt-icon{font-size:22px;line-height:1;flex:none;}
+  .load-toast .lt-text strong{display:block;font-size:14px;font-weight:600;}
+  .load-toast .lt-text span{display:block;font-size:12.5px;opacity:.8;margin-top:2px;}
+  .load-toast .lt-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15);}
+  .load-toast .lt-bar::after{content:"";position:absolute;top:0;bottom:0;width:35%;background:var(--ochre);border-radius:3px;animation:loadToastBar 1.3s ease-in-out infinite;}
+  .load-toast.done{animation:loadToastOut .3s ease forwards;}
+  @keyframes loadToastIn{from{opacity:0;transform:translate(-50%,12px);}to{opacity:1;transform:translate(-50%,0);}}
+  @keyframes loadToastOut{from{opacity:1;transform:translate(-50%,0);}to{opacity:0;transform:translate(-50%,12px);}}
+  @keyframes loadToastBar{0%{left:-35%;}100%{left:100%;}}
+  @media (prefers-reduced-motion: reduce){
+    .load-toast{animation:none;opacity:1;}
+    .load-toast .lt-bar::after{animation:none;left:0;width:100%;opacity:.6;}
+  }
+
   /* FLOATING CART */
   .cart-fab{
     position:fixed;
@@ -937,6 +965,11 @@
   </div>
 </div>
 
+<div class="load-toast" id="loadToast" role="status" aria-live="polite" hidden>
+  <div class="lt-icon" aria-hidden="true">🎨</div>
+  <div class="lt-text"><strong>Cargando catálogo…</strong><span>Esto puede tardar unos segundos</span></div>
+  <div class="lt-bar" aria-hidden="true"></div>
+</div>
 <button class="cart-fab hidden" id="cartFab">
   🛒 Ver pedido <span class="count" id="cartCount">0</span>
 </button>
@@ -1117,6 +1150,19 @@ let activeSubcategory = "Todas";
 let activeBrands = new Set();
 let galleryIndex = {}; // sku -> current image index
 
+function hideLoadToast(){
+  const t = document.getElementById("loadToast");
+  if(!t || t.classList.contains("done")) return;
+  t.classList.add("done");
+  setTimeout(()=>t.remove(), 350);
+}
+
+// El aviso flotante solo aparece si el aviso de carga de la grilla queda fuera de la pantalla (celulares)
+(function(){
+  const t = document.getElementById("loadToast"), l = document.getElementById("pageLoader");
+  if(t && l && l.getBoundingClientRect().top > window.innerHeight - 80) t.hidden = false;
+})();
+
 async function loadCatalog(){
   const statusEl = document.getElementById("statusLine");
   try{
@@ -1147,8 +1193,10 @@ async function loadCatalog(){
     render();
     if(!document.getElementById("offersPanel").hidden) renderOffers();
     if(!document.getElementById("brandsPanel").hidden) openBrands();   // si Marcas estaba abierto esperando, se completa ahora
+    hideLoadToast();
   }catch(err){
     console.error(err);
+    hideLoadToast();
     if(!document.getElementById("brandsPanel").hidden) document.getElementById("brandsGrid").innerHTML = '<div class="error-box brands-loading"><h3>No pudimos cargar las marcas</h3><p>Probá recargar la página en un momento.</p></div>';
     document.getElementById("grid").innerHTML = "";
     statusEl.innerHTML = "";
